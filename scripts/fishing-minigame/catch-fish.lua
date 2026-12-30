@@ -5,25 +5,56 @@ local fishes = {
     {
       name='Jeremy',
       rarity_id='common',
+
       bar_difficulty=0.6,
+      speed = 90,
+      positionDelay = 2,
+
+      alteration = 0,
     },
     -- Fish 2
     {
       name='Spoily',
       rarity_id='common',
+
       bar_difficulty=0.52,
+      speed = 100,
+      positionDelay = 2.1,
+
+      alteration = 0,
     },
-    -- Fish 2
+    -- Fish 3
     {
       name='Kleelo',
       rarity_id='uncommon',
+
       bar_difficulty=0.37,
+      speed = 95,
+      positionDelay = 1.6,
+
+      alteration = 10,
     },
-    -- Fish 2
+    -- Fish 4
     {
-      name='Rasputin',
+      name='Bobby',
       rarity_id='rare',
+
       bar_difficulty=0.22,
+      speed = 120,
+      positionDelay = 1.2,
+
+      alteration = 0,
+    },
+    -- Fish 5
+    {
+      name='Goldy',
+      rarity_id='rare',
+
+      bar_difficulty=0.15,
+      speed = 145,
+      positionDelay = 1,
+
+      alteration = 5,
     }
   }
 }

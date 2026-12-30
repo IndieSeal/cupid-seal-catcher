@@ -20,4 +20,15 @@ function unimath.clamp(val, min, max)
     return math.max(min, math.min(max, val))
 end
 
+function unimath.moveTowards1D(current, target, delta)
+   local diff = target - current;
+
+    if math.abs(diff) <= delta then return target; end
+
+    return current + unimath.sign(diff) * delta;
+end
+
+-- Really useful math for Love2D: https://love2d.org/wiki/General_math
+function unimath.sign(n) return n>0 and 1 or n<0 and -1 or 0 end
+
 return unimath
