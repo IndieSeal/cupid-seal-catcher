@@ -21,7 +21,8 @@ local fishes = {
       speed = 100,
       positionDelay = 2.1,
 
-      alteration = 0,
+      alteration = 25,
+      alterationDelay = 0.5,
     },
     -- Fish 3
     {
@@ -32,18 +33,20 @@ local fishes = {
       speed = 95,
       positionDelay = 1.6,
 
-      alteration = 10,
+      alteration = 40,
+      alterationDelay = 0.5,
     },
     -- Fish 4
     {
       name='Bobby',
       rarity_id='rare',
 
-      bar_difficulty=0.22,
+      bar_difficulty=0.33,
       speed = 120,
       positionDelay = 1.2,
 
-      alteration = 0,
+      alteration = 100,
+      alterationDelay = 1,
     },
     -- Fish 5
     {
@@ -54,7 +57,8 @@ local fishes = {
       speed = 145,
       positionDelay = 1,
 
-      alteration = 5,
+      alteration = 50,
+      alterationDelay = 0.5,
     }
   }
 }

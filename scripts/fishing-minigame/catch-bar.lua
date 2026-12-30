@@ -23,6 +23,8 @@ function bar.start(fishType)
   fih.moveTimer = 0
   fihCatchTimer = 0
 
+  fih.alterationTimer = 0
+
   bgArea.x = 700
   bgArea.y = 50
   bgArea.w = 50
@@ -49,6 +51,8 @@ function getMinY() return bgArea.y end
 function getMaxY(item) return getMinY() + bgArea.h - item.h end
 
 function bar.update(dt)
+  if fih == nil then return end
+
   local minY = getMinY()
   local maxY = getMaxY(catchArea)
 
@@ -70,7 +74,16 @@ function bar.update(dt)
     fih.moveTimer = fih.positionDelay
   end
 
-  fih.y = unimath.moveTowards1D(fih.y, unimath.clamp(fih.targetY + love.math.random(-fih.alteration, fih.alteration), getMinY(), getMaxY(fih)), fih.speed * dt)
+  fih.alterationTimer = fih.alterationTimer - dt
+  if fih.alterationTimer <= 0 then
+    fih.alterationTimer = love.math.random(0, fih.alterationDelay)
+    fih.targetY = unimath.clamp(fih.targetY + love.math.random(-fih.alteration, fih.alteration), getMinY(), getMaxY(fih))
+  end
+
+  fih.y = unimath.moveTowards1D(fih.y, fih.targetY, fih.speed * dt)
+
+  -- I don't want them staying still hehe (50/50 chance)
+  if fih.y == fih.targetY and math.random() > 0.5 then fih.targetY = unimath.clamp(fih.targetY + love.math.random(-fih.alteration, fih.alteration), getMinY(), getMaxY(fih)) end
 
   if cupid.overlaps(catchArea, fih) then
     print('Touching the fih')
